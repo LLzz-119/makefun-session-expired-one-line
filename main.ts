@@ -10,6 +10,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Your session has expired — the website got tired of waiting for you to decide, so please log in again and pretend this never happened.";
 
+// Keep the entry inside the bounty limit: one line, 1-199 characters.
+if (LINE.length < 1 || LINE.length > 199 || LINE.includes("\n")) {
+  throw new Error(`Entry line must be 1-199 characters, got ${LINE.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
